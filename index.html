@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Site Pulse — Know the moment your site goes down</title>
+  <meta name="description" content="Site Pulse monitors your websites and APIs around the clock, alerts you the second something breaks, and shows you exactly how fast you are from everywhere on Earth." />
+  <meta name="theme-color" content="#0b0f1a" />
+  <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+
+  <!-- Open Graph -->
+  <meta property="og:title" content="Site Pulse — Uptime & performance monitoring" />
+  <meta property="og:description" content="Catch outages before your customers do. Global checks every 30 seconds, instant alerts, and beautiful status pages." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://sitepulse.app" />
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <!-- ===== Header ===== -->
+  <header class="site-header" id="top">
+    <div class="container header-inner">
+      <a class="brand" href="#top" aria-label="Site Pulse home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 32 32" width="28" height="28">
+            <path class="pulse-path" d="M2 16h6l3-9 5 18 4-13 3 4h7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </span>
+        <span class="brand-name">Site<span class="brand-accent">Pulse</span></span>
+      </a>
+
+      <nav class="main-nav" aria-label="Primary">
+        <a href="#features">Features</a>
+        <a href="#how">How it works</a>
+        <a href="#pricing">Pricing</a>
+        <a href="#faq">FAQ</a>
+      </nav>
+
+      <div class="header-actions">
+        <a class="btn btn-ghost" href="#">Sign in</a>
+        <a class="btn btn-primary" href="#pricing">Start free</a>
+      </div>
+
+      <button class="nav-toggle" aria-label="Toggle navigation" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- ===== Hero ===== -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <p class="eyebrow">Uptime &amp; performance monitoring</p>
+          <h1>Know the moment your site goes down.</h1>
+          <p class="lede">
+            Site Pulse checks your websites and APIs from 18 regions every 30 seconds,
+            pings you the instant something breaks, and shows you exactly how fast you
+            are — everywhere on Earth.
+          </p>
+          <div class="hero-cta">
+            <a class="btn btn-primary btn-lg" href="#pricing">Start monitoring free</a>
+            <a class="btn btn-ghost btn-lg" href="#how">See how it works</a>
+          </div>
+          <p class="hero-note">No credit card · 50 monitors free · Set up in 2 minutes</p>
+        </div>
+
+        <!-- Live status card mock -->
+        <div class="hero-visual" aria-hidden="true">
+          <div class="status-card">
+            <div class="status-card-head">
+              <span class="dot dot-up"></span>
+              <div>
+                <strong>acme.app</strong>
+                <span class="muted">All systems operational</span>
+              </div>
+              <span class="badge badge-up" id="uptime-badge">99.98%</span>
+            </div>
+
+            <div class="ekg">
+              <svg viewBox="0 0 600 120" preserveAspectRatio="none">
+                <polyline id="ekg-line" fill="none" stroke="url(#g)" stroke-width="2.5" points="" />
+                <defs>
+                  <linearGradient id="g" x1="0" x2="1">
+                    <stop offset="0" stop-color="#4ade80"/>
+                    <stop offset="1" stop-color="#22d3ee"/>
+                  </linearGradient>
+                </defs>
+              </svg>
+            </div>
+
+            <ul class="region-list">
+              <li><span>🇺🇸 N. Virginia</span><b>41 ms</b></li>
+              <li><span>🇩🇪 Frankfurt</span><b>88 ms</b></li>
+              <li><span>🇸🇬 Singapore</span><b>132 ms</b></li>
+              <li><span>🇧🇷 São Paulo</span><b>119 ms</b></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="logo-strip container">
+        <span>Trusted by teams shipping at</span>
+        <div class="logos">
+          <span>Northwind</span><span>Lumen</span><span>Parcel</span><span>Vela</span><span>Quanta</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== Features ===== -->
+    <section class="section" id="features">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow">Everything you need</p>
+          <h2>One dashboard for uptime, speed, and SSL.</h2>
+        </div>
+
+        <div class="feature-grid">
+          <article class="feature">
+            <div class="feature-icon">⚡</div>
+            <h3>30-second checks</h3>
+            <p>Probes from 18 global regions catch regional outages your single-server checks would miss.</p>
+          </article>
+          <article class="feature">
+            <div class="feature-icon">🔔</div>
+            <h3>Alerts that reach you</h3>
+            <p>Slack, email, SMS, PagerDuty, Discord, and webhooks — with smart de-duping so you never get paged twice.</p>
+          </article>
+          <article class="feature">
+            <div class="feature-icon">🔒</div>
+            <h3>SSL &amp; domain expiry</h3>
+            <p>Get a heads-up 30, 14, and 3 days before a certificate or domain quietly expires on you.</p>
+          </article>
+          <article class="feature">
+            <div class="feature-icon">📈</div>
+            <h3>Response-time trends</h3>
+            <p>P50/P95 latency charts per region so you can prove the slowdown — and prove the fix.</p>
+          </article>
+          <article class="feature">
+            <div class="feature-icon">🪧</div>
+            <h3>Public status pages</h3>
+            <p>Branded, hosted status pages that keep customers informed and cut your support load during incidents.</p>
+          </article>
+          <article class="feature">
+            <div class="feature-icon">🧩</div>
+            <h3>Keyword &amp; API checks</h3>
+            <p>Assert on status codes, response bodies, JSON fields, and headers — not just "did it return 200".</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== How it works ===== -->
+    <section class="section section-alt" id="how">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow">How it works</p>
+          <h2>From zero to monitored in three steps.</h2>
+        </div>
+
+        <ol class="steps">
+          <li class="step">
+            <div class="step-num">1</div>
+            <h3>Add a URL</h3>
+            <p>Paste your site or API endpoint. We auto-detect HTTPS, redirects, and the right check type.</p>
+          </li>
+          <li class="step">
+            <div class="step-num">2</div>
+            <h3>Pick your alerts</h3>
+            <p>Choose who gets notified and how. Set escalation rules and quiet hours per team.</p>
+          </li>
+          <li class="step">
+            <div class="step-num">3</div>
+            <h3>Sleep better</h3>
+            <p>We watch around the clock and only wake you when something genuinely needs you.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ===== Stats ===== -->
+    <section class="section stats">
+      <div class="container stats-grid">
+        <div class="stat"><b data-count="18">18</b><span>Global regions</span></div>
+        <div class="stat"><b data-count="30">30s</b><span>Check interval</span></div>
+        <div class="stat"><b data-count="9">&lt; 9s</b><span>Median alert time</span></div>
+        <div class="stat"><b data-count="50">50</b><span>Free monitors</span></div>
+      </div>
+    </section>
+
+    <!-- ===== Pricing ===== -->
+    <section class="section" id="pricing">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow">Pricing</p>
+          <h2>Simple plans that scale with you.</h2>
+          <p class="section-sub">Every plan includes global checks, status pages, and unlimited alert contacts.</p>
+        </div>
+
+        <div class="pricing-grid">
+          <article class="plan">
+            <h3>Hobby</h3>
+            <p class="price"><span>$0</span>/mo</p>
+            <p class="plan-sub">For side projects and personal sites.</p>
+            <ul class="plan-features">
+              <li>50 monitors</li>
+              <li>3-minute checks</li>
+              <li>Email &amp; Slack alerts</li>
+              <li>1 status page</li>
+            </ul>
+            <a class="btn btn-ghost btn-block" href="#">Get started</a>
+          </article>
+
+          <article class="plan plan-featured">
+            <div class="plan-tag">Most popular</div>
+            <h3>Team</h3>
+            <p class="price"><span>$29</span>/mo</p>
+            <p class="plan-sub">For startups that can't afford downtime.</p>
+            <ul class="plan-features">
+              <li>500 monitors</li>
+              <li>30-second checks</li>
+              <li>All alert channels + escalation</li>
+              <li>Unlimited status pages</li>
+              <li>SSL &amp; domain expiry</li>
+            </ul>
+            <a class="btn btn-primary btn-block" href="#">Start 14-day trial</a>
+          </article>
+
+          <article class="plan">
+            <h3>Business</h3>
+            <p class="price"><span>$99</span>/mo</p>
+            <p class="plan-sub">For platforms with real SLAs.</p>
+            <ul class="plan-features">
+              <li>Unlimited monitors</li>
+              <li>10-second checks</li>
+              <li>SSO &amp; audit log</li>
+              <li>99.9% SLA &amp; priority support</li>
+              <li>Private regions on request</li>
+            </ul>
+            <a class="btn btn-ghost btn-block" href="#">Talk to sales</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== FAQ ===== -->
+    <section class="section section-alt" id="faq">
+      <div class="container faq-wrap">
+        <div class="section-head">
+          <p class="eyebrow">FAQ</p>
+          <h2>Questions, answered.</h2>
+        </div>
+
+        <div class="faq-list">
+          <details>
+            <summary>How fast will I know about an outage?</summary>
+            <p>Our median time from a failed check to a delivered alert is under 9 seconds. We confirm failures from a second region before paging you, so you don't get woken up by a blip on one probe.</p>
+          </details>
+          <details>
+            <summary>Can I monitor internal services?</summary>
+            <p>Yes. On Business plans you can deploy a lightweight private agent inside your network or VPC so Site Pulse can check services that aren't exposed to the public internet.</p>
+          </details>
+          <details>
+            <summary>Do you support API and JSON checks?</summary>
+            <p>Absolutely. Assert on status codes, response time thresholds, response-body keywords, headers, and specific JSON fields. You can also send custom headers and request bodies.</p>
+          </details>
+          <details>
+            <summary>What happens when I hit my plan limit?</summary>
+            <p>Nothing breaks — we'll let you know you're close and never silently stop monitoring. You can upgrade anytime and changes are prorated.</p>
+          </details>
+          <details>
+            <summary>Is there a free plan, really?</summary>
+            <p>Yes. The Hobby plan is free forever and includes 50 monitors with no credit card required. It's the same engine the paid plans run on.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== CTA ===== -->
+    <section class="cta-band">
+      <div class="container cta-inner">
+        <h2>Your users will notice an outage. <br/>Make sure you notice first.</h2>
+        <a class="btn btn-primary btn-lg" href="#">Start monitoring free →</a>
+      </div>
+    </section>
+  </main>
+
+  <!-- ===== Footer ===== -->
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <a class="brand" href="#top">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 32 32" width="24" height="24">
+              <path class="pulse-path" d="M2 16h6l3-9 5 18 4-13 3 4h7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </span>
+          <span class="brand-name">Site<span class="brand-accent">Pulse</span></span>
+        </a>
+        <p class="muted">Uptime, performance, and SSL monitoring for teams that ship.</p>
+      </div>
+
+      <nav aria-label="Product">
+        <h4>Product</h4>
+        <a href="#features">Features</a>
+        <a href="#pricing">Pricing</a>
+        <a href="#how">How it works</a>
+        <a href="#">Status pages</a>
+      </nav>
+      <nav aria-label="Company">
+        <h4>Company</h4>
+        <a href="#">About</a>
+        <a href="#">Blog</a>
+        <a href="#">Careers</a>
+        <a href="#">Contact</a>
+      </nav>
+      <nav aria-label="Legal">
+        <h4>Legal</h4>
+        <a href="#">Privacy</a>
+        <a href="#">Terms</a>
+        <a href="#">Security</a>
+        <a href="#">Status</a>
+      </nav>
+    </div>
+    <div class="container footer-bottom">
+      <span>© <span id="year">2026</span> Site Pulse. All rights reserved.</span>
+      <span class="footer-status"><span class="dot dot-up"></span> All systems operational</span>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
