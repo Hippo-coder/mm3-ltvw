@@ -3,20 +3,19 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Site Pulse — Know the moment your site goes down</title>
-  <meta name="description" content="Site Pulse monitors your websites and APIs around the clock, alerts you the second something breaks, and shows you exactly how fast you are from everywhere on Earth." />
-  <meta name="theme-color" content="#0b0f1a" />
+  <title>Sitemate — The back office that runs itself</title>
+  <meta name="description" content="Sitemate turns site chatter into priced variations, client approvals, and Xero invoices — automatically. The AI back office built for Australian residential builders." />
+  <meta name="theme-color" content="#f7f4ef" />
   <link rel="icon" href="favicon.svg" type="image/svg+xml" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Figtree:wght@400;500;600;700&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css" />
 
-  <!-- Open Graph -->
-  <meta property="og:title" content="Site Pulse — Uptime & performance monitoring" />
-  <meta property="og:description" content="Catch outages before your customers do. Global checks every 30 seconds, instant alerts, and beautiful status pages." />
+  <meta property="og:title" content="Sitemate — The back office that runs itself" />
+  <meta property="og:description" content="Turn site chatter into priced variations, one-tap approvals, and Xero invoices. Built for Australian residential builders." />
   <meta property="og:type" content="website" />
-  <meta property="og:url" content="https://sitepulse.app" />
+  <meta property="og:url" content="https://sitemate.app" />
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -24,25 +23,28 @@
   <!-- ===== Header ===== -->
   <header class="site-header" id="top">
     <div class="container header-inner">
-      <a class="brand" href="#top" aria-label="Site Pulse home">
+      <a class="brand" href="#top" aria-label="Sitemate home">
         <span class="brand-mark" aria-hidden="true">
           <svg viewBox="0 0 32 32" width="28" height="28">
-            <path class="pulse-path" d="M2 16h6l3-9 5 18 4-13 3 4h7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+            <rect x="2" y="2" width="28" height="28" rx="8" fill="#1a1917"/>
+            <path d="M9 20.5l4.5-5 3.5 3 6-7" fill="none" stroke="#c5ef4a" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+            <circle cx="23" cy="11.5" r="2" fill="#c5ef4a"/>
           </svg>
         </span>
-        <span class="brand-name">Site<span class="brand-accent">Pulse</span></span>
+        <span class="brand-name">Sitemate</span>
       </a>
 
       <nav class="main-nav" aria-label="Primary">
-        <a href="#features">Features</a>
         <a href="#how">How it works</a>
+        <a href="#features">Features</a>
+        <a href="#who">Who it's for</a>
         <a href="#pricing">Pricing</a>
         <a href="#faq">FAQ</a>
       </nav>
 
       <div class="header-actions">
         <a class="btn btn-ghost" href="#">Sign in</a>
-        <a class="btn btn-primary" href="#pricing">Start free</a>
+        <a class="btn btn-primary" href="#pricing">Book a demo</a>
       </div>
 
       <button class="nav-toggle" aria-label="Toggle navigation" aria-expanded="false">
@@ -56,140 +58,203 @@
     <section class="hero">
       <div class="container hero-grid">
         <div class="hero-copy">
-          <p class="eyebrow">Uptime &amp; performance monitoring</p>
-          <h1>Know the moment your site goes down.</h1>
+          <p class="eyebrow">AI back office for residential builders</p>
+          <h1>The back office that <span class="hl">runs itself.</span></h1>
           <p class="lede">
-            Site Pulse checks your websites and APIs from 18 regions every 30 seconds,
-            pings you the instant something breaks, and shows you exactly how fast you
-            are — everywhere on Earth.
+            Sitemate turns a voice note from site into a priced variation, a one-tap
+            client approval, and a draft invoice in Xero — before you've washed the
+            mud off your boots.
           </p>
           <div class="hero-cta">
-            <a class="btn btn-primary btn-lg" href="#pricing">Start monitoring free</a>
-            <a class="btn btn-ghost btn-lg" href="#how">See how it works</a>
+            <a class="btn btn-primary btn-lg" href="#pricing">Book a demo</a>
+            <a class="btn btn-outline btn-lg" href="#how">See how it works</a>
           </div>
-          <p class="hero-note">No credit card · 50 monitors free · Set up in 2 minutes</p>
+          <p class="hero-note">Built for Aussie builders · Snapshotted pricing · Tribunal-ready audit trail</p>
         </div>
 
-        <!-- Live status card mock -->
+        <!-- Product mock: variation captured from site -->
         <div class="hero-visual" aria-hidden="true">
-          <div class="status-card">
-            <div class="status-card-head">
-              <span class="dot dot-up"></span>
-              <div>
-                <strong>acme.app</strong>
-                <span class="muted">All systems operational</span>
+          <div class="flow-card">
+            <div class="flow-card-head">
+              <span class="mono">SITEMATE</span>
+              <span class="pill pill-live"><span class="live-dot"></span> Captured 8:42a</span>
+            </div>
+
+            <div class="capture">
+              <span class="capture-icon">🎙️</span>
+              <p>"Client wants the island bench extended 600 and an extra double power point in the butler's."</p>
+            </div>
+
+            <div class="flow-steps">
+              <div class="fstep done">
+                <span class="fstep-dot">✓</span>
+                <div><b>Classified</b><span class="muted">Variation · 0.92 confidence</span></div>
               </div>
-              <span class="badge badge-up" id="uptime-badge">99.98%</span>
+              <div class="fstep done">
+                <span class="fstep-dot">✓</span>
+                <div><b>Matched to job</b><span class="muted">Lot 14 — Hargreaves</span></div>
+              </div>
+              <div class="fstep done">
+                <span class="fstep-dot">✓</span>
+                <div><b>Priced from rate library</b><span class="muted price">+ $1,840 inc GST</span></div>
+              </div>
+              <div class="fstep active">
+                <span class="fstep-dot"></span>
+                <div><b>Sent for client approval</b><span class="muted">One-tap link · awaiting</span></div>
+              </div>
             </div>
 
-            <div class="ekg">
-              <svg viewBox="0 0 600 120" preserveAspectRatio="none">
-                <polyline id="ekg-line" fill="none" stroke="url(#g)" stroke-width="2.5" points="" />
-                <defs>
-                  <linearGradient id="g" x1="0" x2="1">
-                    <stop offset="0" stop-color="#4ade80"/>
-                    <stop offset="1" stop-color="#22d3ee"/>
-                  </linearGradient>
-                </defs>
-              </svg>
+            <div class="flow-foot">
+              <span class="mono muted">VO-0142</span>
+              <span class="xero">Draft invoice ready for Xero</span>
             </div>
-
-            <ul class="region-list">
-              <li><span>🇺🇸 N. Virginia</span><b>41 ms</b></li>
-              <li><span>🇩🇪 Frankfurt</span><b>88 ms</b></li>
-              <li><span>🇸🇬 Singapore</span><b>132 ms</b></li>
-              <li><span>🇧🇷 São Paulo</span><b>119 ms</b></li>
-            </ul>
           </div>
         </div>
       </div>
 
       <div class="logo-strip container">
-        <span>Trusted by teams shipping at</span>
+        <span>For builders who'd rather be on the tools</span>
         <div class="logos">
-          <span>Northwind</span><span>Lumen</span><span>Parcel</span><span>Vela</span><span>Quanta</span>
+          <span>Hargreaves Homes</span><span>Cedar Build</span><span>Northbeam</span><span>Co-Lateral</span>
         </div>
       </div>
     </section>
 
-    <!-- ===== Features ===== -->
-    <section class="section" id="features">
-      <div class="container">
-        <div class="section-head">
-          <p class="eyebrow">Everything you need</p>
-          <h2>One dashboard for uptime, speed, and SSL.</h2>
-        </div>
-
-        <div class="feature-grid">
-          <article class="feature">
-            <div class="feature-icon">⚡</div>
-            <h3>30-second checks</h3>
-            <p>Probes from 18 global regions catch regional outages your single-server checks would miss.</p>
-          </article>
-          <article class="feature">
-            <div class="feature-icon">🔔</div>
-            <h3>Alerts that reach you</h3>
-            <p>Slack, email, SMS, PagerDuty, Discord, and webhooks — with smart de-duping so you never get paged twice.</p>
-          </article>
-          <article class="feature">
-            <div class="feature-icon">🔒</div>
-            <h3>SSL &amp; domain expiry</h3>
-            <p>Get a heads-up 30, 14, and 3 days before a certificate or domain quietly expires on you.</p>
-          </article>
-          <article class="feature">
-            <div class="feature-icon">📈</div>
-            <h3>Response-time trends</h3>
-            <p>P50/P95 latency charts per region so you can prove the slowdown — and prove the fix.</p>
-          </article>
-          <article class="feature">
-            <div class="feature-icon">🪧</div>
-            <h3>Public status pages</h3>
-            <p>Branded, hosted status pages that keep customers informed and cut your support load during incidents.</p>
-          </article>
-          <article class="feature">
-            <div class="feature-icon">🧩</div>
-            <h3>Keyword &amp; API checks</h3>
-            <p>Assert on status codes, response bodies, JSON fields, and headers — not just "did it return 200".</p>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- ===== How it works ===== -->
-    <section class="section section-alt" id="how">
+    <!-- ===== How it works (the pipeline) ===== -->
+    <section class="section" id="how">
       <div class="container">
         <div class="section-head">
           <p class="eyebrow">How it works</p>
-          <h2>From zero to monitored in three steps.</h2>
+          <h2>From site chatter to Xero invoice — automatically.</h2>
+          <p class="section-sub">Capture it once, in plain English. Sitemate does the rest of the paperwork.</p>
         </div>
 
-        <ol class="steps">
-          <li class="step">
-            <div class="step-num">1</div>
-            <h3>Add a URL</h3>
-            <p>Paste your site or API endpoint. We auto-detect HTTPS, redirects, and the right check type.</p>
+        <ol class="pipeline">
+          <li class="pstep">
+            <div class="pstep-num">1</div>
+            <h3>Capture</h3>
+            <p>Speak or type what happened on site — a variation, a delay, a delivery. No forms, no codes.</p>
           </li>
-          <li class="step">
-            <div class="step-num">2</div>
-            <h3>Pick your alerts</h3>
-            <p>Choose who gets notified and how. Set escalation rules and quiet hours per team.</p>
+          <li class="pstep-arrow" aria-hidden="true">→</li>
+          <li class="pstep">
+            <div class="pstep-num">2</div>
+            <h3>Classify &amp; price</h3>
+            <p>AI works out what it is, ties it to the right job, and prices variations against your rate library.</p>
           </li>
-          <li class="step">
-            <div class="step-num">3</div>
-            <h3>Sleep better</h3>
-            <p>We watch around the clock and only wake you when something genuinely needs you.</p>
+          <li class="pstep-arrow" aria-hidden="true">→</li>
+          <li class="pstep">
+            <div class="pstep-num">3</div>
+            <h3>Approve</h3>
+            <p>The client gets a clear, one-tap approval link. Pricing is locked in the moment they say yes.</p>
+          </li>
+          <li class="pstep-arrow" aria-hidden="true">→</li>
+          <li class="pstep">
+            <div class="pstep-num">4</div>
+            <h3>Invoice</h3>
+            <p>A draft invoice lands in Xero, matched to the job, with a full audit trail behind it.</p>
           </li>
         </ol>
       </div>
     </section>
 
+    <!-- ===== Features ===== -->
+    <section class="section section-alt" id="features">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow">What's inside</p>
+          <h2>The admin you hate, handled.</h2>
+        </div>
+
+        <div class="feature-grid">
+          <article class="feature">
+            <div class="feature-icon" aria-hidden="true">🎙️</div>
+            <h3>Voice &amp; text capture</h3>
+            <p>Catch variations the moment they happen on site, by voice or a quick message — before they're forgotten or done for free.</p>
+          </article>
+          <article class="feature">
+            <div class="feature-icon" aria-hidden="true">🤖</div>
+            <h3>AI that knows the job</h3>
+            <p>Every input is classified and routed to the right job automatically — by inbox, phone, GPS, the words themselves, or recency.</p>
+          </article>
+          <article class="feature">
+            <div class="feature-icon" aria-hidden="true">💷</div>
+            <h3>Pricing from your rates</h3>
+            <p>Variations are priced against your own rate library and snapshotted at creation — so the number can never quietly drift.</p>
+          </article>
+          <article class="feature">
+            <div class="feature-icon" aria-hidden="true">👍</div>
+            <h3>One-tap client approval</h3>
+            <p>Clients approve variations from a single link. No phone tag, no "I never agreed to that" six months later.</p>
+          </article>
+          <article class="feature">
+            <div class="feature-icon" aria-hidden="true">🔗</div>
+            <h3>Xero, done for you</h3>
+            <p>Approved variations become draft invoices in Xero against the right job. Your bookkeeper will think you hired help.</p>
+          </article>
+          <article class="feature">
+            <div class="feature-icon" aria-hidden="true">📓</div>
+            <h3>Site diaries &amp; procurement</h3>
+            <p>Daily logs and purchase orders captured the same easy way — all tied to the job, all in one place.</p>
+          </article>
+          <article class="feature">
+            <div class="feature-icon" aria-hidden="true">🛡️</div>
+            <h3>Tribunal-ready audit trail</h3>
+            <p>Every event is append-only and timestamped. If a dispute ever lands at the tribunal, you've got the receipts.</p>
+          </article>
+          <article class="feature">
+            <div class="feature-icon" aria-hidden="true">⚖️</div>
+            <h3>Locked VO numbering</h3>
+            <p>Variation orders use a locked sequence — no gaps, no duplicates, no awkward questions in an audit.</p>
+          </article>
+          <article class="feature">
+            <div class="feature-icon" aria-hidden="true">📱</div>
+            <h3>Works wherever you do</h3>
+            <p>On the ute, on site, or at the kitchen table. Any phone, tablet, or laptop — no app store wrangling required.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== Who it's for ===== -->
+    <section class="section" id="who">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow">Who it's for</p>
+          <h2>Made for the small builder doing big work.</h2>
+          <p class="section-sub">If you're a residential builder turning over $1M–$15M with a tight team, this was built for you.</p>
+        </div>
+
+        <div class="who-grid">
+          <article class="who-card">
+            <h3>The builder &amp; the office of one</h3>
+            <p class="who-sub">You're the estimator, the project manager, and the one chasing approvals at 9pm.</p>
+            <ul class="who-list">
+              <li>Stop losing variations to memory and goodwill</li>
+              <li>Get paid for the extras you actually do</li>
+              <li>Hand the paperwork to Sitemate, keep your evenings</li>
+            </ul>
+          </article>
+
+          <article class="who-card">
+            <h3>The growing team (1–10 staff)</h3>
+            <p class="who-sub">A few sites, a couple of supervisors, and a back office that can't keep up.</p>
+            <ul class="who-list">
+              <li>One source of truth across every active job</li>
+              <li>Consistent pricing and clean records, team-wide</li>
+              <li>Xero stays tidy without anyone babysitting it</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
     <!-- ===== Stats ===== -->
-    <section class="section stats">
+    <section class="section section-alt stats">
       <div class="container stats-grid">
-        <div class="stat"><b data-count="18">18</b><span>Global regions</span></div>
-        <div class="stat"><b data-count="30">30s</b><span>Check interval</span></div>
-        <div class="stat"><b data-count="9">&lt; 9s</b><span>Median alert time</span></div>
-        <div class="stat"><b data-count="50">50</b><span>Free monitors</span></div>
+        <div class="stat"><b>30 sec</b><span>From voice note to draft VO</span></div>
+        <div class="stat"><b>$1M–$15M</b><span>Builders we're built for</span></div>
+        <div class="stat"><b>1-tap</b><span>Client approvals</span></div>
+        <div class="stat"><b>100%</b><span>Of variations on record</span></div>
       </div>
     </section>
 
@@ -198,51 +263,54 @@
       <div class="container">
         <div class="section-head">
           <p class="eyebrow">Pricing</p>
-          <h2>Simple plans that scale with you.</h2>
-          <p class="section-sub">Every plan includes global checks, status pages, and unlimited alert contacts.</p>
+          <h2>One tool, less than a single missed variation.</h2>
+          <p class="section-sub">Prices in AUD, excluding GST. Cancel anytime.</p>
         </div>
 
         <div class="pricing-grid">
           <article class="plan">
-            <h3>Hobby</h3>
-            <p class="price"><span>$0</span>/mo</p>
-            <p class="plan-sub">For side projects and personal sites.</p>
+            <h3>Sole Builder</h3>
+            <p class="price"><span>$99</span><em>/mo</em></p>
+            <p class="plan-sub">For the owner-builder running the whole show.</p>
             <ul class="plan-features">
-              <li>50 monitors</li>
-              <li>3-minute checks</li>
-              <li>Email &amp; Slack alerts</li>
-              <li>1 status page</li>
+              <li>1 user</li>
+              <li>Up to 5 active jobs</li>
+              <li>Voice &amp; text capture</li>
+              <li>AI variations &amp; pricing</li>
+              <li>One-tap client approvals</li>
+              <li>Xero connection</li>
             </ul>
-            <a class="btn btn-ghost btn-block" href="#">Get started</a>
+            <a class="btn btn-outline btn-block" href="#">Start free trial</a>
           </article>
 
           <article class="plan plan-featured">
             <div class="plan-tag">Most popular</div>
-            <h3>Team</h3>
-            <p class="price"><span>$29</span>/mo</p>
-            <p class="plan-sub">For startups that can't afford downtime.</p>
+            <h3>Builder</h3>
+            <p class="price"><span>$249</span><em>/mo</em></p>
+            <p class="plan-sub">For small teams running multiple sites.</p>
             <ul class="plan-features">
-              <li>500 monitors</li>
-              <li>30-second checks</li>
-              <li>All alert channels + escalation</li>
-              <li>Unlimited status pages</li>
-              <li>SSL &amp; domain expiry</li>
+              <li>Up to 10 users</li>
+              <li>Unlimited jobs</li>
+              <li>Everything in Sole Builder</li>
+              <li>Site diaries &amp; procurement</li>
+              <li>Custom rate library</li>
+              <li>Tribunal-ready audit trail</li>
             </ul>
-            <a class="btn btn-primary btn-block" href="#">Start 14-day trial</a>
+            <a class="btn btn-primary btn-block" href="#">Book a demo</a>
           </article>
 
           <article class="plan">
-            <h3>Business</h3>
-            <p class="price"><span>$99</span>/mo</p>
-            <p class="plan-sub">For platforms with real SLAs.</p>
+            <h3>Custom</h3>
+            <p class="price"><span>Let's talk</span></p>
+            <p class="plan-sub">For larger operations with their own way of working.</p>
             <ul class="plan-features">
-              <li>Unlimited monitors</li>
-              <li>10-second checks</li>
-              <li>SSO &amp; audit log</li>
-              <li>99.9% SLA &amp; priority support</li>
-              <li>Private regions on request</li>
+              <li>Unlimited users</li>
+              <li>SSO &amp; advanced permissions</li>
+              <li>API &amp; integrations</li>
+              <li>Tailored rate libraries</li>
+              <li>Onboarding &amp; priority support</li>
             </ul>
-            <a class="btn btn-ghost btn-block" href="#">Talk to sales</a>
+            <a class="btn btn-outline btn-block" href="#">Talk to us</a>
           </article>
         </div>
       </div>
@@ -253,29 +321,29 @@
       <div class="container faq-wrap">
         <div class="section-head">
           <p class="eyebrow">FAQ</p>
-          <h2>Questions, answered.</h2>
+          <h2>Fair questions.</h2>
         </div>
 
         <div class="faq-list">
           <details>
-            <summary>How fast will I know about an outage?</summary>
-            <p>Our median time from a failed check to a delivered alert is under 9 seconds. We confirm failures from a second region before paging you, so you don't get woken up by a blip on one probe.</p>
+            <summary>Do I have to change how I work on site?</summary>
+            <p>No. You talk or type the way you already would — "added two more downlights in the hallway" — and Sitemate turns that into a properly priced variation behind the scenes. There's nothing new to learn on the tools.</p>
           </details>
           <details>
-            <summary>Can I monitor internal services?</summary>
-            <p>Yes. On Business plans you can deploy a lightweight private agent inside your network or VPC so Site Pulse can check services that aren't exposed to the public internet.</p>
+            <summary>How does the pricing stay accurate?</summary>
+            <p>Variations are priced against your own rate library, and that price is snapshotted the moment the VO is created. It's never silently re-derived later, so the figure your client approved is the figure that gets invoiced.</p>
           </details>
           <details>
-            <summary>Do you support API and JSON checks?</summary>
-            <p>Absolutely. Assert on status codes, response time thresholds, response-body keywords, headers, and specific JSON fields. You can also send custom headers and request bodies.</p>
+            <summary>Will it actually hold up in a dispute?</summary>
+            <p>That's a core design goal. Every action is recorded in an append-only audit trail — no edits, no deletes — and VO numbers come from a locked sequence. If a matter ever reaches a tribunal, you have a clean, timestamped record.</p>
           </details>
           <details>
-            <summary>What happens when I hit my plan limit?</summary>
-            <p>Nothing breaks — we'll let you know you're close and never silently stop monitoring. You can upgrade anytime and changes are prorated.</p>
+            <summary>How does the Xero integration work?</summary>
+            <p>Once a client approves a variation, Sitemate creates a draft invoice in Xero matched to the right job. You review and send it from Xero as normal — nothing is invoiced without you.</p>
           </details>
           <details>
-            <summary>Is there a free plan, really?</summary>
-            <p>Yes. The Hobby plan is free forever and includes 50 monitors with no credit card required. It's the same engine the paid plans run on.</p>
+            <summary>Is my client data secure?</summary>
+            <p>Your data is yours. It's stored securely, access is permissioned by role, and you can export your jobs, variations, and records at any time.</p>
           </details>
         </div>
       </div>
@@ -284,8 +352,9 @@
     <!-- ===== CTA ===== -->
     <section class="cta-band">
       <div class="container cta-inner">
-        <h2>Your users will notice an outage. <br/>Make sure you notice first.</h2>
-        <a class="btn btn-primary btn-lg" href="#">Start monitoring free →</a>
+        <h2>Stop doing variations for free.</h2>
+        <p>See Sitemate turn a voice note into an invoice in under a minute.</p>
+        <a class="btn btn-primary btn-lg" href="#">Book a demo →</a>
       </div>
     </section>
   </main>
@@ -297,39 +366,40 @@
         <a class="brand" href="#top">
           <span class="brand-mark" aria-hidden="true">
             <svg viewBox="0 0 32 32" width="24" height="24">
-              <path class="pulse-path" d="M2 16h6l3-9 5 18 4-13 3 4h7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+              <rect x="2" y="2" width="28" height="28" rx="8" fill="#1a1917"/>
+              <path d="M9 20.5l4.5-5 3.5 3 6-7" fill="none" stroke="#c5ef4a" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+              <circle cx="23" cy="11.5" r="2" fill="#c5ef4a"/>
             </svg>
           </span>
-          <span class="brand-name">Site<span class="brand-accent">Pulse</span></span>
+          <span class="brand-name">Sitemate</span>
         </a>
-        <p class="muted">Uptime, performance, and SSL monitoring for teams that ship.</p>
+        <p class="muted">The AI back office for Australian residential builders. Less paperwork, more building.</p>
       </div>
 
       <nav aria-label="Product">
         <h4>Product</h4>
+        <a href="#how">How it works</a>
         <a href="#features">Features</a>
         <a href="#pricing">Pricing</a>
-        <a href="#how">How it works</a>
-        <a href="#">Status pages</a>
+        <a href="#who">Who it's for</a>
       </nav>
       <nav aria-label="Company">
         <h4>Company</h4>
         <a href="#">About</a>
-        <a href="#">Blog</a>
-        <a href="#">Careers</a>
+        <a href="#">Builders</a>
         <a href="#">Contact</a>
+        <a href="#">Careers</a>
       </nav>
       <nav aria-label="Legal">
         <h4>Legal</h4>
         <a href="#">Privacy</a>
         <a href="#">Terms</a>
         <a href="#">Security</a>
-        <a href="#">Status</a>
       </nav>
     </div>
     <div class="container footer-bottom">
-      <span>© <span id="year">2026</span> Site Pulse. All rights reserved.</span>
-      <span class="footer-status"><span class="dot dot-up"></span> All systems operational</span>
+      <span>© <span id="year">2026</span> Sitemate. Made in Australia.</span>
+      <span class="footer-made">Less paperwork, more building.</span>
     </div>
   </footer>
 
