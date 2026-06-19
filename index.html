@@ -3,406 +3,129 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Sitemate — The back office that runs itself</title>
-  <meta name="description" content="Sitemate turns site chatter into priced variations, client approvals, and Xero invoices — automatically. The AI back office built for Australian residential builders." />
-  <meta name="theme-color" content="#f7f4ef" />
+  <title>Cube9 — Interactive 9×9 Rubik's Cube</title>
+  <meta name="description" content="An interactive 9×9 Rubik's Cube with real layer-turn animation, algorithm buttons, full WCA big-cube notation, and a step-by-step solving guide." />
+  <meta name="theme-color" content="#0f1115" />
   <link rel="icon" href="favicon.svg" type="image/svg+xml" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Figtree:wght@400;500;600;700&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css" />
-
-  <meta property="og:title" content="Sitemate — The back office that runs itself" />
-  <meta property="og:description" content="Turn site chatter into priced variations, one-tap approvals, and Xero invoices. Built for Australian residential builders." />
-  <meta property="og:type" content="website" />
-  <meta property="og:url" content="https://sitemate.app" />
 </head>
 <body>
-  <a class="skip-link" href="#main">Skip to content</a>
-
-  <!-- ===== Header ===== -->
-  <header class="site-header" id="top">
-    <div class="container header-inner">
-      <a class="brand" href="#top" aria-label="Sitemate home">
-        <span class="brand-mark" aria-hidden="true">
-          <svg viewBox="0 0 32 32" width="28" height="28">
-            <rect x="2" y="2" width="28" height="28" rx="8" fill="#1a1917"/>
-            <path d="M9 20.5l4.5-5 3.5 3 6-7" fill="none" stroke="#c5ef4a" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
-            <circle cx="23" cy="11.5" r="2" fill="#c5ef4a"/>
-          </svg>
-        </span>
-        <span class="brand-name">Sitemate</span>
-      </a>
-
-      <nav class="main-nav" aria-label="Primary">
-        <a href="#how">How it works</a>
-        <a href="#features">Features</a>
-        <a href="#who">Who it's for</a>
-        <a href="#pricing">Pricing</a>
-        <a href="#faq">FAQ</a>
-      </nav>
-
-      <div class="header-actions">
-        <a class="btn btn-ghost" href="#">Sign in</a>
-        <a class="btn btn-primary" href="#pricing">Book a demo</a>
+  <header class="topbar">
+    <div class="brand">
+      <span class="logo" aria-hidden="true"></span>
+      <div>
+        <h1>Cube9</h1>
+        <p class="tagline">Interactive <strong id="dimLabel">9×9</strong> Rubik's Cube</p>
       </div>
-
-      <button class="nav-toggle" aria-label="Toggle navigation" aria-expanded="false">
-        <span></span><span></span><span></span>
-      </button>
+    </div>
+    <div class="topbar-controls">
+      <label class="field">
+        <span>Size</span>
+        <select id="sizeSelect" aria-label="Cube size">
+          <option value="2">2×2</option>
+          <option value="3">3×3</option>
+          <option value="4">4×4</option>
+          <option value="5">5×5</option>
+          <option value="7">7×7</option>
+          <option value="9" selected>9×9</option>
+        </select>
+      </label>
+      <span id="status" class="status solved">Solved</span>
     </div>
   </header>
 
-  <main id="main">
-    <!-- ===== Hero ===== -->
-    <section class="hero">
-      <div class="container hero-grid">
-        <div class="hero-copy">
-          <p class="eyebrow">AI back office for residential builders</p>
-          <h1>The back office that <span class="hl">runs itself.</span></h1>
-          <p class="lede">
-            Sitemate turns a voice note from site into a priced variation, a one-tap
-            client approval, and a draft invoice in Xero — before you've washed the
-            mud off your boots.
-          </p>
-          <div class="hero-cta">
-            <a class="btn btn-primary btn-lg" href="#pricing">Book a demo</a>
-            <a class="btn btn-outline btn-lg" href="#how">See how it works</a>
-          </div>
-          <p class="hero-note">Built for Aussie builders · Snapshotted pricing · Tribunal-ready audit trail</p>
-        </div>
-
-        <!-- Product mock: variation captured from site -->
-        <div class="hero-visual" aria-hidden="true">
-          <div class="flow-card">
-            <div class="flow-card-head">
-              <span class="mono">SITEMATE</span>
-              <span class="pill pill-live"><span class="live-dot"></span> Captured 8:42a</span>
-            </div>
-
-            <div class="capture">
-              <span class="capture-icon">🎙️</span>
-              <p>"Client wants the island bench extended 600 and an extra double power point in the butler's."</p>
-            </div>
-
-            <div class="flow-steps">
-              <div class="fstep done">
-                <span class="fstep-dot">✓</span>
-                <div><b>Classified</b><span class="muted">Variation · 0.92 confidence</span></div>
-              </div>
-              <div class="fstep done">
-                <span class="fstep-dot">✓</span>
-                <div><b>Matched to job</b><span class="muted">Lot 14 — Hargreaves</span></div>
-              </div>
-              <div class="fstep done">
-                <span class="fstep-dot">✓</span>
-                <div><b>Priced from rate library</b><span class="muted price">+ $1,840 inc GST</span></div>
-              </div>
-              <div class="fstep active">
-                <span class="fstep-dot"></span>
-                <div><b>Sent for client approval</b><span class="muted">One-tap link · awaiting</span></div>
-              </div>
-            </div>
-
-            <div class="flow-foot">
-              <span class="mono muted">VO-0142</span>
-              <span class="xero">Draft invoice ready for Xero</span>
-            </div>
-          </div>
-        </div>
+  <main>
+    <!-- ===== Cube viewport ===== -->
+    <section class="stage" aria-label="Cube viewport">
+      <div class="scene" id="scene">
+        <div class="cube" id="cube"></div>
+      </div>
+      <div class="view-controls">
+        <button data-view="reset" title="Reset view">⟳ View</button>
+        <button data-view="spin" id="spinBtn" title="Toggle auto-spin">▶ Spin</button>
+        <span class="hint">drag the cube to look around</span>
       </div>
 
-      <div class="logo-strip container">
-        <span>For builders who'd rather be on the tools</span>
-        <div class="logos">
-          <span>Hargreaves Homes</span><span>Cedar Build</span><span>Northbeam</span><span>Co-Lateral</span>
-        </div>
+      <!-- ===== All-moves palette (main area) ===== -->
+      <div class="palette" id="palette" aria-label="All moves">
+        <div class="palette-faces" id="paletteFaces"></div>
+        <div class="palette-rot" id="paletteRot"></div>
       </div>
     </section>
 
-    <!-- ===== How it works (the pipeline) ===== -->
-    <section class="section" id="how">
-      <div class="container">
-        <div class="section-head">
-          <p class="eyebrow">How it works</p>
-          <h2>From site chatter to Xero invoice — automatically.</h2>
-          <p class="section-sub">Capture it once, in plain English. Sitemate does the rest of the paperwork.</p>
-        </div>
+    <!-- ===== Controls ===== -->
+    <section class="panel" aria-label="Controls">
 
-        <ol class="pipeline">
-          <li class="pstep">
-            <div class="pstep-num">1</div>
-            <h3>Capture</h3>
-            <p>Speak or type what happened on site — a variation, a delay, a delivery. No forms, no codes.</p>
-          </li>
-          <li class="pstep-arrow" aria-hidden="true">→</li>
-          <li class="pstep">
-            <div class="pstep-num">2</div>
-            <h3>Classify &amp; price</h3>
-            <p>AI works out what it is, ties it to the right job, and prices variations against your rate library.</p>
-          </li>
-          <li class="pstep-arrow" aria-hidden="true">→</li>
-          <li class="pstep">
-            <div class="pstep-num">3</div>
-            <h3>Approve</h3>
-            <p>The client gets a clear, one-tap approval link. Pricing is locked in the moment they say yes.</p>
-          </li>
-          <li class="pstep-arrow" aria-hidden="true">→</li>
-          <li class="pstep">
-            <div class="pstep-num">4</div>
-            <h3>Invoice</h3>
-            <p>A draft invoice lands in Xero, matched to the job, with a full audit trail behind it.</p>
-          </li>
-        </ol>
+      <div class="card">
+        <h2>Big-cube turns</h2>
+        <p class="card-sub">Drive the six face buttons below as wide turns or inner slices.</p>
+        <div class="row">
+          <label class="field grow">
+            <span>Layers (depth)</span>
+            <input type="range" id="depthRange" min="1" max="9" value="1" />
+          </label>
+          <output id="depthOut" class="depth-out">1</output>
+        </div>
+        <div class="seg" role="radiogroup" aria-label="Turn mode">
+          <button class="seg-btn active" data-mode="block">Block (wide)</button>
+          <button class="seg-btn" data-mode="slice">Single slice</button>
+        </div>
+        <p class="mode-help" id="modeHelp">Outer layer only — a normal face turn.</p>
+        <div class="moves-grid" id="movesGrid"></div>
       </div>
-    </section>
 
-    <!-- ===== Features ===== -->
-    <section class="section section-alt" id="features">
-      <div class="container">
-        <div class="section-head">
-          <p class="eyebrow">What's inside</p>
-          <h2>The admin you hate, handled.</h2>
+      <div class="card">
+        <h2>Algorithms</h2>
+        <div class="alg-input">
+          <input type="text" id="algInput" placeholder="e.g.  R U R' U'   or   3Rw U2 r' F" spellcheck="false" />
+          <button id="runAlg" class="primary">Run</button>
+          <button id="invAlg" title="Run the inverse sequence">Inverse</button>
         </div>
-
-        <div class="feature-grid">
-          <article class="feature">
-            <div class="feature-icon" aria-hidden="true">🎙️</div>
-            <h3>Voice &amp; text capture</h3>
-            <p>Catch variations the moment they happen on site, by voice or a quick message — before they're forgotten or done for free.</p>
-          </article>
-          <article class="feature">
-            <div class="feature-icon" aria-hidden="true">🤖</div>
-            <h3>AI that knows the job</h3>
-            <p>Every input is classified and routed to the right job automatically — by inbox, phone, GPS, the words themselves, or recency.</p>
-          </article>
-          <article class="feature">
-            <div class="feature-icon" aria-hidden="true">💷</div>
-            <h3>Pricing from your rates</h3>
-            <p>Variations are priced against your own rate library and snapshotted at creation — so the number can never quietly drift.</p>
-          </article>
-          <article class="feature">
-            <div class="feature-icon" aria-hidden="true">👍</div>
-            <h3>One-tap client approval</h3>
-            <p>Clients approve variations from a single link. No phone tag, no "I never agreed to that" six months later.</p>
-          </article>
-          <article class="feature">
-            <div class="feature-icon" aria-hidden="true">🔗</div>
-            <h3>Xero, done for you</h3>
-            <p>Approved variations become draft invoices in Xero against the right job. Your bookkeeper will think you hired help.</p>
-          </article>
-          <article class="feature">
-            <div class="feature-icon" aria-hidden="true">📓</div>
-            <h3>Site diaries &amp; procurement</h3>
-            <p>Daily logs and purchase orders captured the same easy way — all tied to the job, all in one place.</p>
-          </article>
-          <article class="feature">
-            <div class="feature-icon" aria-hidden="true">🛡️</div>
-            <h3>Tribunal-ready audit trail</h3>
-            <p>Every event is append-only and timestamped. If a dispute ever lands at the tribunal, you've got the receipts.</p>
-          </article>
-          <article class="feature">
-            <div class="feature-icon" aria-hidden="true">⚖️</div>
-            <h3>Locked VO numbering</h3>
-            <p>Variation orders use a locked sequence — no gaps, no duplicates, no awkward questions in an audit.</p>
-          </article>
-          <article class="feature">
-            <div class="feature-icon" aria-hidden="true">📱</div>
-            <h3>Works wherever you do</h3>
-            <p>On the ute, on site, or at the kitchen table. Any phone, tablet, or laptop — no app store wrangling required.</p>
-          </article>
-        </div>
+        <div class="presets" id="presets"></div>
       </div>
-    </section>
 
-    <!-- ===== Who it's for ===== -->
-    <section class="section" id="who">
-      <div class="container">
-        <div class="section-head">
-          <p class="eyebrow">Who it's for</p>
-          <h2>Made for the small builder doing big work.</h2>
-          <p class="section-sub">If you're a residential builder turning over $1M–$15M with a tight team, this was built for you.</p>
+      <div class="card">
+        <h2>Actions</h2>
+        <div class="actions">
+          <button id="solveBtn" class="solve" disabled>✨ Solve</button>
+          <button id="scrambleBtn" class="primary">🎲 Scramble</button>
+          <button id="resetBtn">♻ Reset</button>
+          <button id="undoBtn" disabled>↶ Undo</button>
+          <button id="redoBtn" disabled>↷ Redo</button>
         </div>
-
-        <div class="who-grid">
-          <article class="who-card">
-            <h3>The builder &amp; the office of one</h3>
-            <p class="who-sub">You're the estimator, the project manager, and the one chasing approvals at 9pm.</p>
-            <ul class="who-list">
-              <li>Stop losing variations to memory and goodwill</li>
-              <li>Get paid for the extras you actually do</li>
-              <li>Hand the paperwork to Sitemate, keep your evenings</li>
-            </ul>
-          </article>
-
-          <article class="who-card">
-            <h3>The growing team (1–10 staff)</h3>
-            <p class="who-sub">A few sites, a couple of supervisors, and a back office that can't keep up.</p>
-            <ul class="who-list">
-              <li>One source of truth across every active job</li>
-              <li>Consistent pricing and clean records, team-wide</li>
-              <li>Xero stays tidy without anyone babysitting it</li>
-            </ul>
-          </article>
-        </div>
+        <label class="field speed">
+          <span>Turn speed</span>
+          <input type="range" id="speedRange" min="0" max="600" step="20" value="260" />
+        </label>
       </div>
-    </section>
 
-    <!-- ===== Stats ===== -->
-    <section class="section section-alt stats">
-      <div class="container stats-grid">
-        <div class="stat"><b>30 sec</b><span>From voice note to draft VO</span></div>
-        <div class="stat"><b>$1M–$15M</b><span>Builders we're built for</span></div>
-        <div class="stat"><b>1-tap</b><span>Client approvals</span></div>
-        <div class="stat"><b>100%</b><span>Of variations on record</span></div>
+      <div class="card history-card">
+        <h2>Move history <small id="moveCount">0 moves</small></h2>
+        <div class="history" id="history" aria-live="polite"></div>
       </div>
-    </section>
 
-    <!-- ===== Pricing ===== -->
-    <section class="section" id="pricing">
-      <div class="container">
-        <div class="section-head">
-          <p class="eyebrow">Pricing</p>
-          <h2>One tool, less than a single missed variation.</h2>
-          <p class="section-sub">Prices in AUD, excluding GST. Cancel anytime.</p>
-        </div>
-
-        <div class="pricing-grid">
-          <article class="plan">
-            <h3>Sole Builder</h3>
-            <p class="price"><span>$99</span><em>/mo</em></p>
-            <p class="plan-sub">For the owner-builder running the whole show.</p>
-            <ul class="plan-features">
-              <li>1 user</li>
-              <li>Up to 5 active jobs</li>
-              <li>Voice &amp; text capture</li>
-              <li>AI variations &amp; pricing</li>
-              <li>One-tap client approvals</li>
-              <li>Xero connection</li>
-            </ul>
-            <a class="btn btn-outline btn-block" href="#">Start free trial</a>
-          </article>
-
-          <article class="plan plan-featured">
-            <div class="plan-tag">Most popular</div>
-            <h3>Builder</h3>
-            <p class="price"><span>$249</span><em>/mo</em></p>
-            <p class="plan-sub">For small teams running multiple sites.</p>
-            <ul class="plan-features">
-              <li>Up to 10 users</li>
-              <li>Unlimited jobs</li>
-              <li>Everything in Sole Builder</li>
-              <li>Site diaries &amp; procurement</li>
-              <li>Custom rate library</li>
-              <li>Tribunal-ready audit trail</li>
-            </ul>
-            <a class="btn btn-primary btn-block" href="#">Book a demo</a>
-          </article>
-
-          <article class="plan">
-            <h3>Custom</h3>
-            <p class="price"><span>Let's talk</span></p>
-            <p class="plan-sub">For larger operations with their own way of working.</p>
-            <ul class="plan-features">
-              <li>Unlimited users</li>
-              <li>SSO &amp; advanced permissions</li>
-              <li>API &amp; integrations</li>
-              <li>Tailored rate libraries</li>
-              <li>Onboarding &amp; priority support</li>
-            </ul>
-            <a class="btn btn-outline btn-block" href="#">Talk to us</a>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- ===== FAQ ===== -->
-    <section class="section section-alt" id="faq">
-      <div class="container faq-wrap">
-        <div class="section-head">
-          <p class="eyebrow">FAQ</p>
-          <h2>Fair questions.</h2>
-        </div>
-
-        <div class="faq-list">
-          <details>
-            <summary>Do I have to change how I work on site?</summary>
-            <p>No. You talk or type the way you already would — "added two more downlights in the hallway" — and Sitemate turns that into a properly priced variation behind the scenes. There's nothing new to learn on the tools.</p>
-          </details>
-          <details>
-            <summary>How does the pricing stay accurate?</summary>
-            <p>Variations are priced against your own rate library, and that price is snapshotted the moment the VO is created. It's never silently re-derived later, so the figure your client approved is the figure that gets invoiced.</p>
-          </details>
-          <details>
-            <summary>Will it actually hold up in a dispute?</summary>
-            <p>That's a core design goal. Every action is recorded in an append-only audit trail — no edits, no deletes — and VO numbers come from a locked sequence. If a matter ever reaches a tribunal, you have a clean, timestamped record.</p>
-          </details>
-          <details>
-            <summary>How does the Xero integration work?</summary>
-            <p>Once a client approves a variation, Sitemate creates a draft invoice in Xero matched to the right job. You review and send it from Xero as normal — nothing is invoiced without you.</p>
-          </details>
-          <details>
-            <summary>Is my client data secure?</summary>
-            <p>Your data is yours. It's stored securely, access is permissioned by role, and you can export your jobs, variations, and records at any time.</p>
-          </details>
-        </div>
-      </div>
-    </section>
-
-    <!-- ===== CTA ===== -->
-    <section class="cta-band">
-      <div class="container cta-inner">
-        <h2>Stop doing variations for free.</h2>
-        <p>See Sitemate turn a voice note into an invoice in under a minute.</p>
-        <a class="btn btn-primary btn-lg" href="#">Book a demo →</a>
-      </div>
     </section>
   </main>
 
-  <!-- ===== Footer ===== -->
-  <footer class="site-footer">
-    <div class="container footer-grid">
-      <div class="footer-brand">
-        <a class="brand" href="#top">
-          <span class="brand-mark" aria-hidden="true">
-            <svg viewBox="0 0 32 32" width="24" height="24">
-              <rect x="2" y="2" width="28" height="28" rx="8" fill="#1a1917"/>
-              <path d="M9 20.5l4.5-5 3.5 3 6-7" fill="none" stroke="#c5ef4a" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
-              <circle cx="23" cy="11.5" r="2" fill="#c5ef4a"/>
-            </svg>
-          </span>
-          <span class="brand-name">Sitemate</span>
-        </a>
-        <p class="muted">The AI back office for Australian residential builders. Less paperwork, more building.</p>
-      </div>
+  <!-- ===== Solve guide ===== -->
+  <section class="guide" id="guide" aria-label="How to solve a Rubik's Cube">
+    <div class="guide-head">
+      <h2>How to solve a 3×3 — standard move sequences</h2>
+      <p>
+        The beginner's <em>layer-by-layer</em> method, following the official Rubik's
+        solution guide. Each algorithm shows the squares it affects (computed live), and
+        you can run it on a solved 3×3 to watch it work.
+        Notation: a letter turns that face clockwise; <code>'</code> = counter-clockwise; <code>2</code> = 180°.
+      </p>
+    </div>
+    <div class="stages" id="stages"></div>
+  </section>
 
-      <nav aria-label="Product">
-        <h4>Product</h4>
-        <a href="#how">How it works</a>
-        <a href="#features">Features</a>
-        <a href="#pricing">Pricing</a>
-        <a href="#who">Who it's for</a>
-      </nav>
-      <nav aria-label="Company">
-        <h4>Company</h4>
-        <a href="#">About</a>
-        <a href="#">Builders</a>
-        <a href="#">Contact</a>
-        <a href="#">Careers</a>
-      </nav>
-      <nav aria-label="Legal">
-        <h4>Legal</h4>
-        <a href="#">Privacy</a>
-        <a href="#">Terms</a>
-        <a href="#">Security</a>
-      </nav>
-    </div>
-    <div class="container footer-bottom">
-      <span>© <span id="year">2026</span> Sitemate. Made in Australia.</span>
-      <span class="footer-made">Less paperwork, more building.</span>
-    </div>
+  <footer class="foot">
+    <p>Built with vanilla JS · CSS 3D · a verified N×N move engine. Notation: <code>R L U D F B</code>, wide <code>Rw</code>/<code>3Rw</code>, slices <code>3R</code>, rotations <code>x y z</code>, with <code>'</code> and <code>2</code>.</p>
   </footer>
 
+  <script src="cube-engine.js"></script>
   <script src="script.js"></script>
 </body>
 </html>
