@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Cube9 — Interactive 9×9 Rubik's Cube</title>
-  <meta name="description" content="An interactive 9×9 Rubik's Cube you can rotate, scramble, and drive with algorithm buttons and full WCA big-cube notation." />
+  <meta name="description" content="An interactive 9×9 Rubik's Cube with real layer-turn animation, algorithm buttons, full WCA big-cube notation, and a step-by-step solving guide." />
   <meta name="theme-color" content="#0f1115" />
   <link rel="icon" href="favicon.svg" type="image/svg+xml" />
   <link rel="stylesheet" href="styles.css" />
@@ -45,13 +45,20 @@
         <button data-view="spin" id="spinBtn" title="Toggle auto-spin">▶ Spin</button>
         <span class="hint">drag the cube to look around</span>
       </div>
+
+      <!-- ===== All-moves palette (main area) ===== -->
+      <div class="palette" id="palette" aria-label="All moves">
+        <div class="palette-faces" id="paletteFaces"></div>
+        <div class="palette-rot" id="paletteRot"></div>
+      </div>
     </section>
 
     <!-- ===== Controls ===== -->
     <section class="panel" aria-label="Controls">
 
       <div class="card">
-        <h2>Turn settings</h2>
+        <h2>Big-cube turns</h2>
+        <p class="card-sub">Drive the six face buttons below as wide turns or inner slices.</p>
         <div class="row">
           <label class="field grow">
             <span>Layers (depth)</span>
@@ -64,13 +71,7 @@
           <button class="seg-btn" data-mode="slice">Single slice</button>
         </div>
         <p class="mode-help" id="modeHelp">Outer layer only — a normal face turn.</p>
-      </div>
-
-      <div class="card">
-        <h2>Moves</h2>
         <div class="moves-grid" id="movesGrid"></div>
-        <h3>Cube rotations</h3>
-        <div class="moves-grid rotations" id="rotGrid"></div>
       </div>
 
       <div class="card">
@@ -92,8 +93,8 @@
           <button id="redoBtn" disabled>↷ Redo</button>
         </div>
         <label class="field speed">
-          <span>Animation</span>
-          <input type="range" id="speedRange" min="0" max="400" step="20" value="120" />
+          <span>Turn speed</span>
+          <input type="range" id="speedRange" min="0" max="600" step="20" value="260" />
         </label>
       </div>
 
@@ -104,6 +105,20 @@
 
     </section>
   </main>
+
+  <!-- ===== Solve guide ===== -->
+  <section class="guide" id="guide" aria-label="How to solve a Rubik's Cube">
+    <div class="guide-head">
+      <h2>How to solve a 3×3 — standard move sequences</h2>
+      <p>
+        The beginner's <em>layer-by-layer</em> method, following the official Rubik's
+        solution guide. Each algorithm shows the squares it affects (computed live), and
+        you can run it on a solved 3×3 to watch it work.
+        Notation: a letter turns that face clockwise; <code>'</code> = counter-clockwise; <code>2</code> = 180°.
+      </p>
+    </div>
+    <div class="stages" id="stages"></div>
+  </section>
 
   <footer class="foot">
     <p>Built with vanilla JS · CSS 3D · a verified N×N move engine. Notation: <code>R L U D F B</code>, wide <code>Rw</code>/<code>3Rw</code>, slices <code>3R</code>, rotations <code>x y z</code>, with <code>'</code> and <code>2</code>.</p>

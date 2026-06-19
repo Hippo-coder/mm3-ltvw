@@ -9,18 +9,20 @@ buttons do exactly what their notation says.
 
 ## Features
 
-- **Real 3D cube** rendered with CSS 3D transforms — drag it to look around, or
-  toggle auto-spin.
+- **Real 3D cube** built from individual cubies — layers physically rotate the
+  way they would in real life when you turn them. Drag to look around or auto-spin.
+- **All-moves palette** in the main area: a button for every standard move
+  (`U D L R F B`, plus `x y z` rotations) with clockwise / prime / double variants.
 - **Any size**: 2×2, 3×3, 4×4, 5×5, 7×7, 9×9 (defaults to 9×9).
-- **Algorithm buttons** for every face (`U D L R F B`) plus whole-cube
-  rotations (`x y z`), each with clockwise / prime / double variants.
 - **Big-cube turns**: a depth slider + "block (wide)" / "single slice" toggle
   lets the six face buttons drive wide turns (`Rw`, `3Rw`) or inner slices
   (`3R`) on a 9×9.
 - **Type any algorithm** in standard WCA notation and run it — or run its
   inverse with one click.
-- **Scramble, reset, undo/redo**, adjustable animation speed, and a live move
-  history.
+- **Solve guide**: the standard layer-by-layer beginner method (following the
+  official Rubik's solution guide), with each algorithm showing the squares it
+  affects (computed live) and a one-click "Run on 3×3" demo.
+- **Scramble, reset, undo/redo**, adjustable turn speed, and a live move history.
 - **Preset patterns**: Stripes, Checker, Sexy ×6, Sune (and Superflip /
   Cube-in-cube on 3×3).
 - **Keyboard**: press `U D L R F B` (Shift = prime), `x y z` to turn.
