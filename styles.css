@@ -222,6 +222,8 @@ input[type="range"] { width: 100%; accent-color: var(--accent-2); }
 }
 button.primary { background: var(--accent-2); border-color: var(--accent-2); color: #06121f; }
 button.primary:hover { filter: brightness(1.08); color: #06121f; }
+button.solve { background: var(--accent); border-color: var(--accent); color: #06121f; }
+button.solve:hover:not(:disabled) { filter: brightness(1.08); color: #06121f; }
 button:disabled { opacity: .4; cursor: not-allowed; }
 
 .actions { display: flex; flex-wrap: wrap; gap: 8px; }

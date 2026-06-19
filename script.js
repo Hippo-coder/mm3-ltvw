@@ -160,6 +160,7 @@
     moveCountEl.textContent = moves.length + (moves.length === 1 ? ' move' : ' moves');
     $('undoBtn').disabled = moves.length === 0 || busy;
     $('redoBtn').disabled = redo.length === 0 || busy;
+    $('solveBtn').disabled = solved || moves.length === 0 || busy;
   }
 
   function renderHistory() {
@@ -216,15 +217,22 @@
   /* ---------- move queue ---------- */
   var queue = [];
   var busy = false;
+  var clearOnDrain = false;   // when a "solve" run finishes, reset history
 
   function enqueue(tokens, opts) {
     opts = opts || {};
     if (opts.clearRedo !== false) redo.length = 0;
+    clearOnDrain = !!opts.clearOnDrain;
     tokens.forEach(function (t) { queue.push(t); });
     if (!busy) pump();
   }
   function pump() {
-    if (!queue.length) { busy = false; updateStatus(); return; }
+    if (!queue.length) {
+      busy = false;
+      if (clearOnDrain) { clearOnDrain = false; moves = []; redo = []; renderHistory(); }
+      updateStatus();
+      return;
+    }
     busy = true; updateStatus();
     var tok = queue.shift();
     var p;
@@ -372,6 +380,13 @@
     moves = []; redo = [];
     state = E.makeSolved(N);
     render(); renderHistory();
+  }
+
+  // auto-solve: play back the inverse of the moves that built this state
+  function solve() {
+    if (busy || E.isSolved(state) || !moves.length) return;
+    var sol = E.parseAlg(E.invertAlg(moves.join(' ')));
+    enqueue(sol, { clearOnDrain: true });
   }
   function undo() {
     if (busy || !moves.length) return;
@@ -552,6 +567,7 @@
     $('algInput').addEventListener('keydown', function (e) { if (e.key === 'Enter') runAlg(this.value); });
 
     $('scrambleBtn').addEventListener('click', scramble);
+    $('solveBtn').addEventListener('click', solve);
     $('resetBtn').addEventListener('click', reset);
     $('undoBtn').addEventListener('click', undo);
     $('redoBtn').addEventListener('click', redoMove);
