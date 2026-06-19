@@ -1,49 +1,65 @@
-# Sitemate — marketing website
+# Cube9 — interactive 9×9 Rubik's Cube
 
-Marketing landing page for **Sitemate**, the AI-powered back office for
-Australian residential builders. It turns site chatter (voice or text) into
-priced variations, one-tap client approvals, and draft Xero invoices —
-with a tribunal-ready audit trail behind every step.
+A dependency-free, single-page **9×9 Rubik's Cube** you can rotate, scramble,
+and drive entirely from algorithm buttons or typed notation. Built on a small
+N×N move engine that is verified against the classic cube invariants, so the
+buttons do exactly what their notation says.
 
-Built as a fast, dependency-free static site, ready to deploy anywhere.
+![scheme: white / yellow / green / blue / orange / red](favicon.svg)
 
-## Contents
+## Features
 
-| File          | Purpose                                                          |
-| ------------- | --------------------------------------------------------------- |
-| `index.html`  | Single-page site: hero, pipeline, features, who-it's-for, stats, pricing, FAQ, footer |
-| `styles.css`  | Brand design system + responsive layout                          |
-| `script.js`   | Sticky header, mobile nav, scroll reveals                        |
-| `favicon.svg` | Sitemate mark                                                    |
+- **Real 3D cube** rendered with CSS 3D transforms — drag it to look around, or
+  toggle auto-spin.
+- **Any size**: 2×2, 3×3, 4×4, 5×5, 7×7, 9×9 (defaults to 9×9).
+- **Algorithm buttons** for every face (`U D L R F B`) plus whole-cube
+  rotations (`x y z`), each with clockwise / prime / double variants.
+- **Big-cube turns**: a depth slider + "block (wide)" / "single slice" toggle
+  lets the six face buttons drive wide turns (`Rw`, `3Rw`) or inner slices
+  (`3R`) on a 9×9.
+- **Type any algorithm** in standard WCA notation and run it — or run its
+  inverse with one click.
+- **Scramble, reset, undo/redo**, adjustable animation speed, and a live move
+  history.
+- **Preset patterns**: Stripes, Checker, Sexy ×6, Sune (and Superflip /
+  Cube-in-cube on 3×3).
+- **Keyboard**: press `U D L R F B` (Shift = prime), `x y z` to turn.
 
-## Brand
+## Notation
 
-Tokens match the product's design language:
+| Form        | Meaning                                  | Example         |
+| ----------- | ---------------------------------------- | --------------- |
+| `R`         | outer face, clockwise                    | `R`             |
+| `R'` / `R2` | counter-clockwise / 180°                 | `R'`, `R2`      |
+| `Rw`, `3Rw` | wide turn of the outer 2 / 3 layers      | `Rw`, `3Rw'`    |
+| `3R`        | a single inner slice (layer 3)           | `5R2`           |
+| `x y z`     | whole-cube rotation                      | `x`, `y2`, `z'` |
 
-- **Cream** `#f7f4ef` (background) · **Lime** `#c5ef4a` (accent) · **Ink** `#1a1917`
-- Fonts: **Fraunces** (serif display), **Figtree** (sans), **DM Mono** (mono)
+## Files
 
-These live in the `:root` block of `styles.css`.
+| File              | Purpose                                              |
+| ----------------- | ---------------------------------------------------- |
+| `index.html`      | App markup                                           |
+| `styles.css`      | Dark theme + CSS 3D cube                             |
+| `cube-engine.js`  | Pure N×N cube state + move logic (browser + Node)    |
+| `script.js`       | UI: rendering, controls, animation                   |
+| `test-engine.js`  | Engine test suite (run with Node)                    |
 
 ## Run locally
 
-Plain HTML/CSS/JS — open the file or serve the folder:
+Plain HTML/CSS/JS — no build step:
 
 ```bash
 python3 -m http.server 8000
 # then visit http://localhost:8000
 ```
 
-## Deploy
+## Test the engine
 
-Any static host works (Vercel, Netlify, Cloudflare Pages, GitHub Pages, S3).
-There's no build step.
+```bash
+node test-engine.js
+```
 
-> **`.app` note:** the `.app` TLD is HSTS-preloaded, so it is **HTTPS-only**.
-> Make sure your host serves the site over TLS.
-
-## Customising
-
-- Brand colors, spacing, and fonts: the `:root` block in `styles.css`.
-- Copy, pricing, and FAQ content: inline in `index.html`.
-- No external JS dependencies; only the Google Fonts stylesheet is fetched.
+The suite checks single-move order (4), the classic adjacent-face order
+(105), scramble + inverse returning to solved, and rotation/conjugation
+identities across 3×3 up to 9×9.
